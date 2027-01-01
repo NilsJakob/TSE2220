@@ -1,0 +1,407 @@
+\documentclass[a4paper,8pt]{extarticle} % 10pt - 30% = 7pt
+
+% Packages
+\usepackage[utf8]{inputenc} % Unicode support (Umlauts etc.)
+\usepackage{amsmath,mathtools} % Advanced math typesetting
+\usepackage{physics} % Physics notation
+\usepackage{hyperref} % Add a link to your document
+\usepackage{geometry} % Margins
+\usepackage{multicol} % for multicolumn layout
+\usepackage{xcolor} % For color
+\usepackage{tcolorbox} % For colored boxes
+\usepackage{fancyhdr} % Headers and footers
+\usepackage{amssymb}
+\geometry{top=1in, headheight=0.5in, headsep=0.1in, margin=0.5in}
+
+% Compact itemize
+\usepackage{enumitem}
+\setlist{nosep}
+
+% Compact sections
+\usepackage[compact]{titlesec}
+\titlespacing{\section}{0pt}{*0}{*0}
+\titlespacing{\subsection}{0pt}{*0}{*0}
+\titlespacing{\subsubsection}{0pt}{*0}{*0}
+
+% Reduce line spacing
+\renewcommand{\baselinestretch}{0.8}
+
+% Color scheme
+\definecolor{lightblue}{rgb}{0.75,0.85,1}
+
+% Headers
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\renewcommand{\headrulewidth}{0pt} % no line in header area
+\fancyhead[C]{Formelsamling TSE2220 Elektriske kraftsystemer} % Center
+
+% New command for creating boxes with black text
+\newcommand{\mybox}[2]{
+    \begin{tcolorbox}[colback=lightblue!5!white,colframe=lightblue!75!black,boxsep=1pt,arc=0pt,outer arc=0pt,title={\textcolor{black}{#1}}]
+        \textcolor{black}{#2}
+    \end{tcolorbox}
+}
+
+% Start the document
+\begin{document}
+
+%\fontsize{5pt}{8pt}\selectfont
+
+\begin{multicols}{2}
+
+\mybox{En-fase kretsanalyse}{
+Ohmslov:
+\begin{equation}
+    V=R\cdot I; \quad I = \frac{V}{R}; \quad R = \frac{V}{I}
+\end{equation}
+Effekt
+\begin{equation}
+    P = \frac{W}{t} = V\cdot I = I^2\cdot R = \frac{V^2}{R} [Watt]
+\end{equation}
+Virkningsgrad
+\begin{equation}
+    \eta \% = \frac{P_o}{P_i}\cdot 100\%
+\end{equation}
+Seriekrets
+\begin{equation}
+    R_s = R1 + R2 + \dots + R_N
+\end{equation}
+Paralellkrets
+\begin{equation}
+    R_p = \frac{1}{\frac{1}{R_1}+\frac{1}{R_2}+\dots+\frac{1}{R_N}}=\bigg(\frac{1}{R_1+R_2+\dots+R_N}\bigg)^{-1}
+\end{equation}
+Reaktans i frekvensdomene
+\begin{equation}
+    X_L = 2\pi\cdot f \cdot L
+\end{equation}
+\begin{equation}
+    X_C = \frac{1}{2\pi\cdot f \cdot C}
+\end{equation}
+}
+\mybox{En-fase kretsanalyse: Lederkonstanter}{
+D = Avstand mellom ledere [mm]\\
+d = diameter til ledere [mm]\\
+    \begin{equation}
+    L_1 = (0,5+ 4,6 lg\bigg(\frac{2D}{d}\bigg))\cdot 10^{-4}
+    \end{equation}
+    \begin{equation}
+        X = \omega\cdot L_1 = 2\cdot\pi\cdot f
+    \end{equation}
+       \begin{equation}
+        D = \sqrt[3]{D_1\cdot D_2\cdot D_3}
+    \end{equation}
+    Resistans linje \& Reaktans i linje:\\
+    l= linjens lengde\\
+    A = areal\\
+    $\rho$ = resistivitet\\
+    r=$\frac{\Omega}{km}$\\
+    x=$\frac{\Omega}{km}$\\
+    c=$\frac{\mho}{km}$
+    \begin{equation}
+        R = \rho\cdot\frac{l}{A}
+    \end{equation}
+    \begin{equation}
+        R = r\cdot l  
+\end{equation}
+}
+
+\mybox{En-fase kretsanalyse: Omgjøringer - for motstander (R)}{
+$\Delta/Y-omgjøring$
+\begin{equation}
+   R_a = \frac{R_{ab}\cdot R_{ac}}{R_{ab}+R_{bc}+R_{ac}}
+\end{equation}
+\begin{equation}
+   R_b = \frac{R_{ab}\cdot R_{bc}}{R_{ab}+R_{bc}+R_{ac}}
+\end{equation}
+\begin{equation}
+   R_c = \frac{R_{ac}\cdot R_{bc}}{R_{ab}+R_{bc}+R_{ac}}
+\end{equation}
+$Y/\Delta-omgjøring$
+\begin{equation}
+    R_{ab} = \frac{R_a\cdot R_b+Rb\cdot R_c+R_a\cdot R_c}{R_c}
+\end{equation}
+\begin{equation}
+    R_{bc} = \frac{R_a\cdot R_b+Rb\cdot R_c+R_a\cdot R_c}{R_a}
+\end{equation}
+\begin{equation}
+    R_{ac} = \frac{R_a\cdot R_b+Rb\cdot R_c+R_a\cdot R_c}{R_b}
+\end{equation}
+}
+\mybox{Trefase kretsanalyse}{
+LL og LN spenninger:
+\begin{equation}
+        V_{RS} = \sqrt{3} * V_R * e^{j30} 
+        \label{eq:phase_from_line}
+    \end{equation}
+$V_{RS} = V_R-V_S$,	 $V_{ST} = V_S–V_T$, 	$V_{TR} = V_T-V_R$\\
+\\
+Fase og linjestrømmer:
+\begin{equation}
+        I_R = \sqrt{3} * I_{RS} * e^{-j30}
+    \end{equation}
+$I_R = I_{RS}-I_{TR}$, 	$I_S = I_{ST}–I_{RS}$, 	$I_T = I_{TR}-I_{ST}$\\
+\\
+ I en $\Delta $-kobling gjelder følgende ligninger:
+\begin{equation}
+    V_{linje} = V_{fase}
+\end{equation}
+%Merk at $V_{linje}$ er det samme som $V_{LL}$; altså linje- til linje-spenning, og at $V_fase$, er det samme som $V_{LN}$; linje- til nøytral-spenning
+\begin{equation}
+    I_{linje} = \sqrt{3}\cdot I_{fase}
+\end{equation}
+\begin{equation}
+    I_{fase} = \frac{I_{linje}}{\sqrt{3}}
+\end{equation}
+I Y kobling gjelder ligningene:
+\begin{equation}
+    V_{linje} = \sqrt{3}\cdot V_{fase}
+\end{equation}
+\begin{equation}
+    V_{fase} = \frac{V_{linje}}{\sqrt{3}}
+\end{equation}
+\begin{equation}
+    I_{linje} = I_{fase}
+\end{equation}
+}
+\mybox{Tre-fase Effekt}{
+\begin{equation}
+    S = \sqrt{3}\cdot V_{fase} \cdot I_{fase}
+\end{equation}
+\begin{equation}
+    P = S \cdot PF
+\end{equation}
+\begin{equation}
+    PF = \frac{P}{|S|}
+\end{equation}
+\begin{equation}
+    P = \sqrt{3}\cdot V_{linje} \cdot I_{linje} \cdot PF
+\end{equation}
+\begin{equation}
+    Q = \sqrt{3}\cdot V_{linje} \cdot I_{linje} \cdot sin\phi
+\end{equation}
+\begin{equation}
+    S = V\cdot I^* = |V|\cdot|I|e^{j\theta} =  |V|\cdot|I| \angle \theta =P+jQ
+\end{equation}
+\fontsize{6pt}{8pt}\selectfont
+\begin{equation}
+    S = V_R \cdot I_R + V_S\cdot I_S + V_T\cdot I_T 
+    = 3\cdot V_R\cdot I_R^*=V_{RS} \cdot I_{RS}^* + V_{ST}\cdot I_{ST}^* + V_{TR}\cdot I_{TR}^*
+\end{equation}
+}
+\mybox{Nøytralspenning}{
+\fontsize{7pt}{8pt}\selectfont
+\begin{equation}
+    V_o=\frac{\sum_i^nV_i\cdot Y_i}{\sum_i^n Y_i+Y_o}
+\end{equation}
+\begin{equation}
+    I_1 = \frac{V_1-V_o}{Z_1}
+\end{equation}
+    }
+    \mybox{Symmetribetraktninger}{
+    \fontsize{6pt}{7pt}\selectfont
+\begin{equation}
+    Z_R = Z_S = Z_T = Z \implies Y_R = Y_S = Y_T = Y = \frac{1}{Z}
+\end{equation}
+\begin{equation}
+    V_{1} = |V_{LN}|\cdot e^{j\theta} , V2 = |V_{LN}|\cdot e^{j\theta-120},V3 = |V_{LN}|\cdot e^{j\theta-240}
+\end{equation}
+    }
+\mybox{2 wattmeter metode}{
+%Total effekt i wattmeter:
+ %   \begin{equation}
+  %      S = V_{R}\cdot I_R^* + V_{S}\cdot I_S^* + V_{T}\cdot I_T^* 
+ %   \end{equation}
+     \begin{equation}
+       S  = V_{SR}\cdot I_S^* + V_{TR}\cdot I_T^* 
+    \end{equation}
+    \begin{equation}
+       S  = V_{RS}\cdot I_R^* + V_{TS}\cdot I_T^* 
+    \end{equation}
+        \begin{equation}
+       S  = V_{RT}\cdot I_R^* + V_{ST}\cdot I_S^* 
+    \end{equation}
+    }
+
+
+\mybox{Spenningsfall- og effektberegninger}{
+\fontsize{6pt}{8pt}\selectfont
+\begin{equation}
+I_L  = \frac{P_f}{V_f\cdot cos\theta}= \frac{3\cdot P_f}{3\cdot V_f\cdot cos\theta}=\frac{P_L}{\sqrt{3}\cdot(\sqrt{3}\cdot V_f)\cdot cos\theta} =\frac{P_L}{\sqrt{3}\cdot V_L \cdot cos \theta}
+\end{equation}
+\fontsize{7pt}{8pt}\selectfont
+Projeksjonsmetoden
+\begin{equation}
+    \Delta V_L = V_{L1} - V_{L2} = \sqrt{3}\cdot I_L\cdot (R\cdot cos \theta+X\cdot sin \theta)
+\end{equation}
+\begin{equation}
+    P_L = \sqrt{3}\cdot V_L \cdot I_L \cdot cos\theta \implies I_L\cdot cos\theta=\frac{P_L}{\sqrt{3}\cdot V_L}
+\end{equation}
+\begin{equation}
+    Q_L = \sqrt{3}\cdot V_L \cdot I_L \cdot sin\theta
+    \implies I_L\cdot sin\theta=\frac{Q_L}{\sqrt{3}\cdot V_L}
+\end{equation}
+\begin{equation}
+    \Delta V = \sqrt{3}(V_{f1}-V_{f2}) = R\cdot\frac{P_L}{V_L}+X\frac{Q_L}{V_L}
+\end{equation}
+Effektmetoden
+\begin{equation}
+    P_{f1} = P_{f2}+R\cdot I_L^2 
+\end{equation}
+\begin{equation}
+    Q_{f1} = Q_{f2}+X\cdot I_L^2
+\end{equation}
+\begin{equation}
+    V_{f1} = \frac{S_{f1}}{I_L}=\frac{\sqrt{P{f1}^2+Q{f1}^2}}{I_L}
+\end{equation}
+\begin{equation}
+    V_{1} = \frac{S_{1}}{\sqrt{3}\cdot I_L}=\frac{\sqrt{P{1}^2+Q{1}^2}}{\sqrt{3}\cdot I_L}
+\end{equation}
+\begin{equation}
+    Q = P\cdot tan(\theta)
+\end{equation}
+\begin{equation}
+    \Delta P = 3\cdot R\cdot I^2
+\end{equation}
+\begin{equation}
+    \Delta P = R \cdot \frac{P_L^2}{V_L^2}\cdot(1+tan^2(\theta_L))
+\end{equation}
+\begin{equation}
+    \Delta Q = 3\cdot X \cdot I^2
+\end{equation}
+\begin{equation}
+    \Delta Q = X\cdot \frac{P_L^2}{V_L^2}\cdot(1+tan^2(\theta_L))
+\end{equation}
+Kompleks metode
+\begin{equation}
+    \Bar{V}_{f1} = \Bar{V}_{f2}+R\cdot \Bar{I}_L+j\cdot X \cdot \Bar{I}_L
+\end{equation}
+\begin{equation}
+    \Bar{V}_{1} = \sqrt{3}(\Bar{V}_{f2}+R\cdot \Bar{I}_L+j\cdot X \cdot \Bar{I}_L)
+\end{equation}
+}
+
+\mybox{$\pi$-metode}{
+    \begin{equation}
+        I_S = I_{C1} + I_{linje} = I_{C1}+I_{C2}+I_R
+    \end{equation}
+    \begin{equation}
+    C_1 = C_2 = \frac{C_d}{2}
+\end{equation}
+\begin{equation}
+    \frac{Y}{2}=\frac{C_d}{2}
+\end{equation}
+    \begin{equation}
+        I_S = \frac{Y}{2}V_S+\frac{Y}{2}V_R+I_R
+    \end{equation}
+\begin{equation}
+    I_C\angle\beta = \frac{V_L}{\sqrt{3}}\cdot j\omega\cdot C =  \frac{V_L}{\sqrt{3}}\cdot j\cdot2\cdot\pi\cdot f\cdot C
+    \label{eq:kapstrøm}
+\end{equation}
+eller:
+\begin{equation}
+    I_C\angle\beta = \frac{V_L}{\sqrt{3}\cdot X_C\angle-90}
+\end{equation}
+Effekt:
+\begin{equation}
+    \Delta Q = Q_G-Q_L
+\end{equation}
+\begin{equation}
+    \Delta Q = X\cdot\frac{P_L^2}{V_L^2}\cdot(1+tan^2(\theta_L))
+\end{equation}
+\begin{equation}
+    \Delta Q = Q_G-Q_L = \frac{X}{V_L^2}\cdot(P_L^2+Q_L^2)
+\end{equation}
+\begin{equation}
+    Q_C = 3\cdot\frac{1}{X_C}\cdot V^2_{LY}=3\cdot\frac{1}{2}\cdot\omega\cdot C_d\cdot(\frac{V_L}{\sqrt{3}})^2=\frac{1}{2}\cdot \omega\cdot C_d\cdot V_L^2
+\end{equation}
+\begin{equation}
+    Q_S = Q_L - \frac{1}{2}\cdot\omega\cdot C_d\cdot V_L^2 = Q_L - Q_{CL}
+\end{equation}
+\begin{equation}
+    Q_G = Q_S + \Delta Q - Q_{GC}
+\end{equation}
+}
+
+\mybox{Kortslutningsanalyse: Omgjøringer - for effekter (S)}{
+$Y/\Delta-omgjøring$
+\begin{equation}
+   S_{ab} = \frac{S_{a}\cdot S_{b}}{S_{a}+S_{b}+S_{c}}
+\end{equation}
+\begin{equation}
+   S_{bc} = \frac{S_{b}\cdot S_{c}}{S_{a}+S_{b}+S_{c}}
+\end{equation}
+\begin{equation}
+   S_{ac} = \frac{S_{a}\cdot S_{c}}{S_{a}+S_{b}+S_{c}}
+\end{equation}
+$\Delta/Y-omgjøring$
+\begin{equation}
+    S_{a} = \frac{S_{ab}\cdot S_{bc}+S_{ab}\cdot S_{ca}+S_{bc}\cdot S_{ac}}{S_{bc}}
+\end{equation}
+\begin{equation}
+    S_{b} = \frac{S_{ab}\cdot S_{bc}+S_{ab}\cdot S_{ca}+S_{bc}\cdot S_{ac}}{S_{ac}}
+\end{equation}
+\begin{equation}
+    S_{c} = \frac{S_{ab}\cdot S_{bc}+S_{ab}\cdot S_{ca}+S_{bc}\cdot S_{ac}}{S_{ab}}
+\end{equation}
+}
+
+\mybox{Per unit (pu)}{
+Baseimpedans
+\begin{equation}
+    Z_b=\frac{V_b^2}{S_b}
+\end{equation}
+Omgjøring effekt- og spenningsnivå
+\begin{equation}
+    Z_{pu_{ny}} = Z_{pu_{oppgitt}}\cdot\bigg(\frac{kV_{oppgitt}}{kV_{ny}}\bigg)^2\cdot\bigg(\frac{MVA_{ny}}{MVA_{oppgitt}}\bigg)
+\end{equation}
+\begin{equation}
+    Vb
+\end{equation}
+}
+
+\mybox{Kortslutning}{
+Kortslutningsresistans i transformator[$\Omega$]
+    \begin{equation}
+    R_k = e_r\cdot\frac{V_N^2}{S_N}
+    \end{equation}
+    Kortslutningsreaktans i transformator[$\Omega$]
+    \begin{equation}
+    X_k = e_x\cdot\frac{V_N^2}{S_N}
+    \end{equation}
+    Kortslutningsimpedans i transformator[$\Omega$]
+    \begin{equation}
+    Z_k = e_z\cdot\frac{V_N^2}{S_N}
+    \end{equation}
+        Relativ kortslutningsimpedans i prosent
+av merkespenning [\%]
+\begin{equation}
+    e_z = \sqrt{e_r^2+e_x^2}
+\end{equation}
+    Stasjonær kortslutningseffekt [VA]
+    \begin{equation}
+        S_K = \frac{S_B}{X_{eq}}
+    \end{equation}
+    Stasjonær kortslutningsstrøm
+    \begin{equation}
+        I_K = \frac{S_K}{\sqrt{3}\cdot V_N}
+    \end{equation}
+     Transient kortslutningseffekt [VA]
+    \begin{equation}
+        S'_K = \sqrt{3}\cdot V_N\cdot I'_k
+    \end{equation}  
+Subtransient kortslutningseffekt [VA]
+\begin{equation}
+    S_k'' = \sqrt{3}\cdot V_N\cdot I_k''
+\end{equation}
+Assymmetrisk kortslutningsstrøm (Støtstrøm)
+\begin{equation}
+    i_{km} = 2\cdot\sqrt{2}\cdot I_k''
+\end{equation}
+}
+
+
+
+\end{multicols}
+
+% End the document
+\end{document}
