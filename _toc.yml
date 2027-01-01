@@ -6,12 +6,3 @@ parts:
     chapters:
     - file: formelark
 
-  - caption: En-fase kretsanalyse
-
-  - caption: Tre-fase kretsanalyse
-
-  - caption: Lastflytanalyse
-
-  - caption: Kortslutningsanalyse
-
-  - caption: Stabilitetsanalyse
