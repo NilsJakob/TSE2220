@@ -6,9 +6,10 @@ repository:
   url: https://github.com/NilsJakob/TSE2220
   branch: main
 
-html: use_repository_button: true
-      use_edit_page_button: true
-      use_issues_button: true
+html:
+  use_repository_button: true
+  use_edit_page_button: true
+  use_issues_button: true
 
 sphinx: 
   config:
