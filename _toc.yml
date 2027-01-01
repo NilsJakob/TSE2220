@@ -1,5 +1,17 @@
 format: jb-book
 root: intro
 
-chapters:
-  - file: formelark
+parts: 
+  - caption: Introduksjon
+    chapters:
+    - file: formelark
+
+  - caption: En-fase kretsanalyse
+
+  - caption: Tre-fase kretsanalyse
+
+  - caption: Lastflytanalyse
+
+  - caption: Kortslutningsanalyse
+
+  - caption: Stabilitetsanalyse
