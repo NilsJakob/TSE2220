@@ -1,0 +1,6 @@
+title: TSE2220 Elektriske kraftsystemer
+author: Nils Jakob Johannesen
+sphinx: 
+  config:
+    html_css_files:
+      - custom.css
