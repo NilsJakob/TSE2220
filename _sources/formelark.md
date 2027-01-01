@@ -4,7 +4,8 @@ Dette er nettversjonen av formelarket. Foreslå gjerne rettelser
 med **Suggest edit** øverst til høyre.
 
 Utskriftsvennlig versjon: [formelark.pdf](./filer/formelark.pdf)
-Overleaf-original: [formelark.tex](./filer/formelark.tex)
+
+Latex kode versjon: [formelark.tex](./filer/formelark.tex)
 
 ## En-fase kretsanalyse
 
